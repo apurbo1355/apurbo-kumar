@@ -1,9 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Atom,
+  CalendarDays,
+  HeartHandshake,
+  Mic,
+  Rocket,
   BarChart3,
   Binary,
   BrainCircuit,
@@ -37,8 +41,10 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import FocusMap from "./FocusMap";
+import HeroBackdrop from "./HeroBackdrop";
 
 function BrandIcon({ path, size = 18, color }: { path: string; size?: number; strokeWidth?: number; color: string }) {
   return (
@@ -74,7 +80,7 @@ const GmailIcon = (props: { size?: number; strokeWidth?: number }) => (
 
 const profile = {
   name: "Apurbo Kumar",
-  title: "Civil Engineering | Data Science & Artificial Intelligence | AI Research | Mathematics",
+  title: "Civil Engineering | Data Science & Artificial Intelligence | Research | Mathematics",
   summary:
     "Undergraduate researcher exploring Artificial Intelligence, Machine Learning, Computer Vision, Reinforcement Learning and interdisciplinary engineering applications.",
   email: "apurbokumar1355@gmail.com",
@@ -119,33 +125,47 @@ const education = [
 
 const researchItems = [
   {
+    id: "r2",
+    title:
+      "PHYSICS-CONSTRAINED MONOTONIC GRADIENT BOOSTING WITH EARTHQUAKE-HELD-OUT VALIDATION AND CONFORMAL UNCERTAINTY FOR SPT-BASED LIQUEFACTION ASSESSMENT",
+    status: "Published",
+    category: "Published",
+    authors: "Apurbo Kumar — Author",
+    abstract:
+      "A physics-informed dual-stream transformer framework that integrates causal disentanglement, domain generalization, and conformal risk calibration for robust geotechnical assessment.",
+    venue: "ICCE 2026, BUET — Book of Proceedings",
+    link: "https://conf.ce.buet.ac.bd/ICCE2026_Book_of_Proceedings_v31.pdf",
+    keywords: ["AI", "Earthquake", "Liquefaction", "Physics-Informed"],
+    thumbnail:
+      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
     id: "r1",
     title:
       "An Offline-First Raspberry Pi-based IoT Health Monitoring System for Low-Connectivity Environments with Realtime Dashboard",
     status: "Published",
     category: "Published",
-    authors: "Apurbo Kumar, Collaborators",
+    authors: "Apurbo Kumar — Co-author",
     abstract:
       "A resilient offline-first health monitoring system designed for low-connectivity environments, integrating Raspberry Pi, IoT sensors, edge processing, and real-time dashboards.",
-    venue: "International Conference",
+    venue: "ICCBI 2026 — Manipal Academy of Higher Education, Dubai",
     keywords: ["IoT", "Healthcare", "Embedded Systems", "Dashboard"],
     link: "https://ieeexplore.ieee.org/document/11619711/figures?fbclid=IwdGRleAT4BRxwZG9mBWV4dG4DYWVtAjExAHNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR4Ryi65-unOjXexzYzaYxSfOv7oaAwbRLVy247qSX_pRlhou7OtqRKTxo_EDw_aem_vB6pM7sNfhpCbQYVk6HYnA#figures",
     thumbnail:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
   },
   {
-    id: "r2",
-    title:
-      "PHYSICS-CONSTRAINED MONOTONIC GRADIENT BOOSTING WITH EARTHQUAKE-HELD-OUT VALIDATION AND CONFORMAL UNCERTAINTY FOR SPT-BASED LIQUEFACTION ASSESSMENT",
-    status: "Preliminary Accepted",
-    category: "Accepted",
-    authors: "Apurbo Kumar, Author",
+    id: "r6",
+    title: "Auditing Source Leakage and Texture Shortcuts in AITEX: A Reproducible Group-Disjoint Protocol",
+    status: "Submitted",
+    category: "Submitted",
+    authors: "Apurbo Kumar — Author",
     abstract:
-      "A physics-informed dual-stream transformer framework that integrates causal disentanglement, domain generalization, and conformal risk calibration for robust geotechnical assessment.",
-    venue: "Preliminary accepted research",
-    keywords: ["AI", "Earthquake", "Liquefaction", "Physics-Informed"],
+      "A reproducible group-disjoint evaluation protocol for the AITEX fabric-defect dataset that audits source leakage and texture shortcuts in reported model performance.",
+    venue: "Under review",
+    keywords: ["Computer Vision", "Reproducibility", "Shortcut Learning"],
     thumbnail:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "r3",
@@ -193,40 +213,43 @@ const researchItems = [
 const researchInterests = [
   { name: "Artificial Intelligence", icon: BrainCircuit, color: "from-cyan-400 to-blue-500" },
   { name: "Machine Learning", icon: Network, color: "from-blue-400 to-indigo-500" },
-  { name: "Deep Learning", icon: Cpu, color: "from-violet-400 to-fuchsia-500" },
-  { name: "Computer Vision", icon: Eye, color: "from-amber-400 to-orange-500" },
-  { name: "Reinforcement Learning", icon: Sparkles, color: "from-emerald-400 to-teal-500" },
-  { name: "Generative AI", icon: Code2, color: "from-pink-400 to-rose-500" },
-  { name: "Cybersecurity", icon: ShieldCheck, color: "from-slate-300 to-slate-500" },
-  { name: "Data Analysis", icon: BarChart3, color: "from-sky-400 to-cyan-500" },
-  { name: "Sustainable Engineering", icon: Leaf, color: "from-lime-400 to-green-500" },
-  { name: "Environmental Engineering", icon: Waves, color: "from-teal-400 to-blue-500" },
-  { name: "AI for Engineering", icon: Building2, color: "from-orange-400 to-amber-500" },
+  { name: "Deep Learning", icon: Cpu, color: "from-indigo-400 to-violet-500" },
+  { name: "Computer Vision", icon: Eye, color: "from-cyan-400 to-blue-500" },
+  { name: "Reinforcement Learning", icon: Sparkles, color: "from-blue-400 to-indigo-500" },
+  { name: "Generative AI", icon: Code2, color: "from-indigo-400 to-violet-500" },
+  { name: "Cybersecurity", icon: ShieldCheck, color: "from-cyan-400 to-blue-500" },
+  { name: "Data Analysis", icon: BarChart3, color: "from-blue-400 to-indigo-500" },
+  { name: "Sustainable Engineering", icon: Leaf, color: "from-indigo-400 to-violet-500" },
+  { name: "Environmental Engineering", icon: Waves, color: "from-cyan-400 to-blue-500" },
+  { name: "AI for Engineering", icon: Building2, color: "from-blue-400 to-indigo-500" },
 ];
 
 const internationalActivities = [
-  { title: "International Mathematical Olympiad (IMO) 2026", role: "Deputy Leader", location: "Shanghai, China", category: "Olympiad", icon: Trophy, color: "from-amber-400 to-orange-500", image: "/international/imo01.jpg" },
-  { title: "International Mathematics Summer Camp (IMSC) 2026", role: "Trainer", location: "Beijing, China", category: "Training", icon: GraduationCap, color: "from-cyan-400 to-blue-500", image: "/international/imsc01-banner.jpg" },
-  { title: "4th KhIMIO 2026", role: "Country Coordinator", location: "Uzbekistan", category: "Leadership", icon: UsersRound, color: "from-violet-400 to-fuchsia-500", image: "/international/khimio.jpg" },
-  { title: "Recognition associated with Harvard University", role: "AI-Integrated Leader", location: "USA", category: "Research", icon: FlaskConical, color: "from-rose-400 to-pink-500" },
-  { title: "Aspire Leaders Program", role: "Aspire Leader", location: "Remote", category: "Leadership", icon: UsersRound, color: "from-violet-400 to-indigo-500" },
-  { title: "South Asian Division Champion 2026", role: "Champion", location: "South Asia", category: "Awards", icon: Medal, color: "from-amber-400 to-yellow-500" },
-  { title: "International Academic Research Competition", role: "13th Place", location: "International", category: "Research", icon: FlaskConical, color: "from-rose-400 to-orange-500" },
-  { title: "Physics Brawl", role: "97th Position among 500+ teams", location: "International", category: "Awards", icon: Trophy, color: "from-amber-400 to-orange-500" },
-  { title: "International Data Science Olympiad", role: "Silver Medal", location: "Hong Kong", category: "Awards", icon: Medal, color: "from-slate-300 to-slate-500" },
-  { title: "International Astronomy and Astrophysics Competition", role: "Silver Honour — Top 15%", location: "International", category: "Awards", icon: Telescope, color: "from-indigo-400 to-cyan-500" },
-  { title: "International Youth Math Challenge", role: "Silver Honour — Top 15%", location: "International", category: "Awards", icon: Medal, color: "from-slate-300 to-blue-400" },
-  { title: "iSmart Quiz", role: "Champion — Engineering Category", location: "Engineering Category", category: "Awards", icon: Trophy, color: "from-yellow-400 to-amber-500" },
+  { title: "International Mathematical Olympiad (IMO) 2026", role: "Deputy Leader", location: "Shanghai, China", category: "Olympiad", link: "https://www.imo-official.org/results/team/year/2026/country/BGD/", linkLabel: "Official IMO results", icon: Trophy, color: "from-indigo-400 to-violet-500", image: "/international/imo01.jpg" },
+  { title: "International Mathematics Summer Camp (IMSC) 2026", role: "Deputy Leader & Trainer", location: "Beijing, China", category: "Training", icon: GraduationCap, color: "from-cyan-400 to-blue-500", image: "/international/imsc01-banner.jpg" },
+  { title: "4th KhIMIO 2026", role: "Country Coordinator", location: "Uzbekistan", category: "Leadership", icon: UsersRound, color: "from-blue-400 to-indigo-500", image: "/international/khimio.jpg" },
+  { title: "NASA Space Apps Challenge 2026", role: "Global Nominee — Team Owner, AgniShikha", location: "International", category: "Awards", icon: Rocket, color: "from-blue-400 to-indigo-500", link: "https://www.spaceappschallenge.org/2026/find-a-team/agnishikha/", linkLabel: "Team page" },
+  { title: "ISETS–ESCAP Youth Voice Competition 2026", role: "South Asian First Prize — Vangari AI", location: "South Asia", category: "Awards", icon: Trophy, color: "from-cyan-400 to-blue-500", link: "https://www.facebook.com/photo/?fbid=122120064512846222", linkLabel: "Announcement" },
+  { title: "European Mathematical Cup (EMC) 2026", role: "Local Organiser & Problem Coordinator", location: "Dhaka, Bangladesh", category: "Olympiad", icon: Sigma, color: "from-indigo-400 to-violet-500", link: "https://emc.mnm.hr/local-organisers/this-year/", linkLabel: "EMC local organisers" },
+  { title: "Recognition associated with Harvard University", role: "AI-Integrated Leader", location: "USA", category: "Research", icon: FlaskConical, color: "from-indigo-400 to-violet-500" },
+  { title: "Aspire Leaders Program", role: "Aspire Leader", location: "Remote", category: "Leadership", icon: UsersRound, color: "from-cyan-400 to-blue-500" },
+  { title: "South Asian Division Champion 2026", role: "Champion", location: "South Asia", category: "Awards", icon: Medal, color: "from-blue-400 to-indigo-500" },
+  { title: "International Academic Research Competition", role: "13th Place", location: "International", category: "Research", icon: FlaskConical, color: "from-indigo-400 to-violet-500" },
+  { title: "Physics Brawl", role: "97th Position among 500+ teams", location: "International", category: "Awards", icon: Trophy, color: "from-cyan-400 to-blue-500" },
+  { title: "International Data Science Olympiad", role: "Silver Medal", location: "Hong Kong", category: "Awards", icon: Medal, color: "from-blue-400 to-indigo-500" },
+  { title: "International Astronomy and Astrophysics Competition", role: "Silver Honour — Top 15%", location: "International", category: "Awards", icon: Telescope, color: "from-indigo-400 to-violet-500" },
+  { title: "International Youth Math Challenge", role: "Silver Honour — Top 15%", location: "International", category: "Awards", icon: Medal, color: "from-cyan-400 to-blue-500" },
+  { title: "iSmart Quiz", role: "Champion — Engineering Category", location: "Engineering Category", category: "Awards", icon: Trophy, color: "from-blue-400 to-indigo-500" },
 ];
 
 const initiatives = [
   {
     title: "ML & AI Research Lab, Bangladesh",
-    role: "Founder",
+    role: "Founder & Co-Director",
     description: "Research and training initiative focused on Machine Learning and Artificial Intelligence.",
     achievements: ["AI research training", "Student-led labs", "Collaborative workshops"],
     icon: BrainCircuit,
-    color: "from-cyan-400 to-blue-500",
+    color: "from-indigo-400 to-violet-500",
   },
   {
     title: "International Opportunity Desk",
@@ -234,12 +257,21 @@ const initiatives = [
     description: "Shares international academic, competition, leadership and research opportunities.",
     achievements: ["Opportunity dissemination", "Academic guidance", "Peer networking"],
     icon: Network,
-    color: "from-violet-400 to-fuchsia-500",
+    color: "from-cyan-400 to-blue-500",
   },
 ];
 
+const outreach = [
+  { title: "Workshop on Machine Learning & Artificial Intelligence", role: "Speaker — ML & AI Research Lab", date: "22 Apr 2026", place: "University of Chittagong", icon: Mic, link: "https://www.facebook.com/reel/1659217655223934/" },
+  { title: "Joypurhat Science Olympiad 2026", role: "Convener", date: "2026", place: "Joypurhat, Bangladesh", icon: Atom, link: "https://www.facebook.com/share/r/1JcKaKuN1h/" },
+  { title: "National Numbers Carnival 2025", role: "Organiser — BUET Brain Teaser Club", date: "27 Jun 2025", place: "BUET, Dhaka", icon: Sigma, link: "https://www.facebook.com/buetmathclub/videos/1541515873494184/" },
+  { title: "Mathematics Training at Schools", role: "Mathematics Trainer", date: "Ongoing", place: "Glenrich International School, Uttara & others", icon: GraduationCap, link: "https://lnkd.in/p/gKgQ_7hK" },
+  { title: "Eye Camp BUET 2025", role: "Volunteer — BUET Rover Scout Group", date: "Apr 2025", place: "BUET, Dhaka", icon: HeartHandshake, link: "https://www.facebook.com/buetroverscoutgroup/posts/pfbid025GGWmaeMmaYkfLHAg68daNh2RA6p7YzeJu2d3DExA4HByEYPF7seR6bcNJu6qKkMl" },
+  { title: "Act4Food Campaign", role: "Campaigner — Bangladesh Youth Mock Parliament", date: "Jan 2024", place: "Rural food & health awareness", icon: Leaf, link: "https://www.facebook.com/share/p/1EQeEjot46/" },
+];
+
 const committeeRoles = [
-  { title: "Academic Coordinator & Academic Sub-Committee Member", org: "Bangladesh Mathematical Olympiad" },
+  { title: "Academic Coordinator (24th BdMO 2026 & 25th BdMO 2027) & Academic Sub-Committee Member", org: "Bangladesh Mathematical Olympiad" },
   { title: "President and Senior Rover Mate", org: "BUET Rover Scout Group" },
   { title: "President", org: "BUET Brain Teaser Club (Math Club)" },
   { title: "Publication Secretary", org: "SBSC, BUET" },
@@ -247,15 +279,13 @@ const committeeRoles = [
 
 const courses = [
   { name: "Cyber Diplomacy", organization: "United Nations Office for Disarmament Affairs", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Applied AI: Deep Learning for Computer Vision", organization: "WorldQuant University", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Deep Learning", organization: "WorldQuant University", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Computer Vision", organization: "WorldQuant University", image: "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Graduate Certificate in Applied AI Fundamentals", organization: "WorldQuant University", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" },
 ];
 
 const skillGroups = [
-  { title: "Programming & Tools", accent: "from-cyan-400 to-blue-500", items: ["Python", "C", "C++", "MATLAB", "Kali Linux", "AutoCAD"] },
-  { title: "AI / Research", accent: "from-violet-400 to-fuchsia-500", items: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Computer Vision", "Reinforcement Learning", "Cybersecurity"] },
-  { title: "Productivity", accent: "from-amber-400 to-orange-500", items: ["Microsoft PowerPoint", "Microsoft Word", "Microsoft Excel", "Canva", "OpenAI (ChatGPT)", "Anthropic (Claude)", "Google AI (Gemini)", "GitHub Copilot", "Perplexity", "Notion AI"] },
+  { title: "Programming & Tools", accent: "from-blue-400 to-indigo-500", items: ["Python", "C", "C++", "MATLAB", "Kali Linux", "AutoCAD"] },
+  { title: "AI / Research", accent: "from-indigo-400 to-violet-500", items: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Computer Vision", "Reinforcement Learning", "Cybersecurity"] },
+  { title: "Productivity", accent: "from-cyan-400 to-blue-500", items: ["Microsoft PowerPoint", "Microsoft Word", "Microsoft Excel", "Canva", "OpenAI (ChatGPT)", "Anthropic (Claude)", "Google AI (Gemini)", "GitHub Copilot", "Perplexity", "Notion AI"] },
 ];
 
 const mediaItems = [
@@ -266,14 +296,19 @@ const mediaItems = [
   { id: "m4", videoUrl: "https://www.youtube.com/embed/SQXUGYtAOAM" },
   { id: "m5", videoUrl: "https://www.youtube.com/embed/SoKqBuO20zU" },
   { id: "m6", videoUrl: "https://www.youtube.com/embed/2QXa6HRRDBo" },
+  { id: "m7", videoUrl: "https://www.youtube.com/embed/QWZ8VpYzfWo" },
 ];
 
 const pressFeatures = [
   { id: "p8", outlet: "The Business Standard", title: "How Bangladesh went from 3 points to 6 medals at International Math Olympiad", date: "2026", link: "https://www.tbsnews.net/features/panorama/how-bangladesh-went-3-points-6-medals-international-math-olympiad-1526201" },
   { id: "p1", outlet: "Prothom Alo", title: "সাংহাইয়ে গণিতের বিশ্বমঞ্চে লাল-সবুজ", date: "Jul 2026", link: "https://www.prothomalo.com/bangladesh/06ufb67klf" },
+  { id: "p10", outlet: "Prothom Alo", title: "বাংলাদেশের একটি রৌপ্যপদক ও পাঁচটি ব্রোঞ্জপদক জয়", date: "Jul 2026", link: "https://www.prothomalo.com/bangladesh/jovlvj2l9e" },
+  { id: "p9", outlet: "Prothom Alo", title: "প্রথম দিন ৩টি মৌলিক সমস্যার সমাধান করতে দেওয়া হয় শিক্ষার্থীদের", date: "Jul 2026", link: "https://www.prothomalo.com/bangladesh/4zlte3tnrq" },
   { id: "p2", outlet: "Prothom Alo", title: "'আরেক বিশ্বকাপে' অংশ নিতে বাংলাদেশ দল এখন চীনে", date: "Jun 2026", link: "https://www.prothomalo.com/lifestyle/w2j6qf2956" },
   { id: "p3", outlet: "Kalbela", title: "বুয়েটে শুরু হয়েছে ঢাকা জেলা রোভারের দিনব্যাপী ডে ক্যাম্প ২০২৬", date: "2026", link: "https://www.kalbela.com/corporate/314611" },
   { id: "p4", outlet: "Bhorer Dak", title: "বুয়েটে ঢাকা জেলা রোভারের স্কিলড বেইজড 'ডে ক্যাম্প ২০২৬' অনুষ্ঠিত", date: "Aug 2026", link: "https://www.dailybhorerdak.com/news/259206" },
+  { id: "p11", outlet: "Samakal", title: "বিশ্বমঞ্চে বুয়েটের তিন উদ্ভাবক", date: "Dec 2025", link: "https://samakal.com/sahos/article/330410/বিশ্বমঞ্চে-বুয়েটের-তিন-উদ্ভাবক" },
+  { id: "p12", outlet: "BD Today", title: "বিশ্বমঞ্চে বুয়েটের তিন উদ্ভাবক", date: "Dec 2025", link: "https://bdtoday.net/national/79280" },
   { id: "p6", outlet: "Prothom Alo", title: "শহরের কোন তিনটি সমস্যা সমাধানের পথ দেখিয়ে পুরস্কার জিতলেন বুয়েটের শিক্ষার্থীরা", date: "Nov 2025", link: "https://www.prothomalo.com/lifestyle/5ofzw6o97o" },
   { id: "p7", outlet: "Bangladesh Pratidin", title: "বুয়েটের অপূর্বের নেতৃত্বে 'নিউরাল নিনজাস' দলের আন্তর্জাতিক সাফল্য", date: "Nov 2025", link: "https://www.bd-pratidin.com/campus-online/2025/11/08/1177257" },
 ];
@@ -317,26 +352,26 @@ export default function HomePage() {
   return (
     <>
       <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)] transition-colors duration-300">
-      <header className="sticky top-0 z-50 border-b border-cyan-200/40 bg-linear-to-r from-cyan-600 via-blue-600 to-violet-600 text-white shadow-[0_8px_24px_rgba(37,99,235,0.3)]">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07111f]/90 text-white backdrop-blur-md">
         <div className="section-shell flex items-center justify-between py-3 md:py-4">
-          <Link href="#home" className="text-xl font-semibold tracking-tight text-white">Apurbo Kumar</Link>
+          <Link href="#home" className="text-lg font-bold tracking-tight text-white">Apurbo<span className="text-cyan-300"> Kumar</span></Link>
           <nav className="hidden items-center gap-4 xl:gap-6 lg:flex">
             {navItems.map((item) => (
-              <a key={item} href={item === "Home" ? "#home" : `#${item.toLowerCase()}`} className="text-sm font-semibold text-white/90 transition-all duration-200 hover:text-white active:scale-95">
+              <a key={item} href={item === "Home" ? "#home" : `#${item.toLowerCase()}`} className="text-sm font-medium text-slate-300 transition-colors duration-200 hover:text-cyan-300">
                 {item}
               </a>
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <button type="button" aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((open) => !open)} className="rounded-xl border border-white/30 bg-white/15 p-2 text-white transition-all duration-200 hover:bg-white/25 active:scale-90 lg:hidden">
+            <button type="button" aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((open) => !open)} className="rounded-xl border border-white/15 bg-white/5 p-2 text-slate-200 transition-colors duration-200 hover:bg-white/10 lg:hidden">
               {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-        <nav className={`${isMenuOpen ? "grid" : "hidden"} border-t border-white/20 bg-slate-950/20 px-4 py-3 lg:hidden`}>
+        <nav className={`${isMenuOpen ? "grid" : "hidden"} border-t border-white/10 px-4 py-3 lg:hidden`}>
           <div className="section-shell grid gap-1 sm:grid-cols-2">
             {navItems.map((item) => (
-              <a key={item} href={item === "Home" ? "#home" : `#${item.toLowerCase()}`} onClick={() => setIsMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-semibold text-white/90 transition-all duration-200 hover:bg-white/15 hover:text-white active:scale-95">
+              <a key={item} href={item === "Home" ? "#home" : `#${item.toLowerCase()}`} onClick={() => setIsMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-medium text-slate-300 transition-colors duration-200 hover:bg-white/5 hover:text-cyan-300">
                 {item}
               </a>
             ))}
@@ -344,20 +379,18 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <section id="home" className="section-shell grid gap-10 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      <section id="home" className="relative overflow-hidden">
+      <HeroBackdrop />
+      <div className="section-shell relative z-10 grid gap-10 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-3 py-2 text-[10px] font-medium uppercase tracking-[0.22em] text-sky-700 dark:text-sky-300">
             <Sparkles size={14} /> Researcher • Engineer • Mentor
           </div>
-          <h1 className="animate-text-reveal text-5xl font-black tracking-tight text-slate-900 dark:text-white md:text-6xl">Apurbo Kumar</h1>
+          <h1 className="animate-text-reveal text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-6xl">Apurbo Kumar</h1>
           <div className="animate-text-reveal animate-text-delay-1 mt-4 text-xl font-medium text-slate-700 dark:text-slate-200">
             <span className="gradient-text">{profile.title}</span>
           </div>
-          <div className="animate-text-reveal animate-text-delay-2 mt-5 flex min-h-12 flex-col text-lg font-medium text-slate-600 dark:text-slate-300">
-            {['AI Research', 'Machine Learning', 'Deep Learning', 'Computer Vision', 'Mathematics', 'Engineering', 'International Olympiads'].map((t, i) => (
-              <div key={t} style={{ animationDelay: `${i * 140}ms` }} className="animate-pulse">{t}</div>
-            ))}
-          </div>
+          <RotatingFocus />
           <p className="animate-text-reveal animate-text-delay-3 mt-6 max-w-xl text-lg leading-8 text-slate-700 dark:text-slate-300">{profile.summary}</p>
           <div className="animate-text-reveal animate-text-delay-4 mt-8 flex flex-wrap gap-3">
             <a href="#research" className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-cyan-500 via-blue-600 to-violet-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/30 active:scale-95 active:translate-y-0">View Research <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></a>
@@ -366,12 +399,12 @@ export default function HomePage() {
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="hero-photo relative">
-          <div className="glass relative mx-auto h-72 w-72 overflow-hidden rounded-full p-4 sm:h-96 sm:w-96 lg:h-110 lg:w-110">
-            <div className="absolute inset-0 bg-mesh opacity-80" />
-            <div className="relative h-full w-full rounded-full border border-slate-200/70 bg-white/70 p-4 dark:border-slate-700/80 dark:bg-slate-900/70">
-              <img src={profile.image} alt={profile.name} className="animate-photo h-full w-full rounded-full object-cover" />
-            </div>
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="hero-photo relative mx-auto h-64 w-64 sm:h-80 sm:w-80 lg:mr-0 lg:ml-auto xl:h-[22rem] xl:w-[22rem]">
+          <div className="absolute inset-0 rounded-full bg-linear-to-br from-cyan-400/70 via-blue-500/30 to-indigo-500/70 p-[2px]">
+            <div className="h-full w-full rounded-full bg-[#081426]" />
+          </div>
+          <div className="absolute inset-2.5 overflow-hidden rounded-full ring-1 ring-white/10">
+            <img src={profile.image} alt={profile.name} className="animate-photo h-full w-full object-cover" />
           </div>
           <div className="orbit-ring pointer-events-none absolute inset-0">
             {orbitSymbols.map((Icon, index) => (
@@ -383,6 +416,8 @@ export default function HomePage() {
             ))}
           </div>
         </motion.div>
+      </div>
+      <FocusMap />
       </section>
 
       <section id="about" className="section-shell py-20 md:py-28">
@@ -462,9 +497,8 @@ export default function HomePage() {
           <SectionHeading title="Research" icon={<Search size={18} />} />
           <div className="mb-8 flex flex-wrap gap-3">
             {[
-              { label: "Published", href: "#paper-r1", classes: "border-emerald-300/25 bg-emerald-400/10 text-emerald-200 hover:border-emerald-300/60 hover:bg-emerald-400/20 hover:shadow-emerald-500/20" },
-              { label: "Accepted", href: "#paper-r2", classes: "border-sky-300/25 bg-sky-400/10 text-sky-200 hover:border-sky-300/60 hover:bg-sky-400/20 hover:shadow-sky-500/20" },
-              { label: "Submitted", href: "#paper-r3", classes: "border-rose-300/25 bg-rose-400/10 text-rose-200 hover:border-rose-300/60 hover:bg-rose-400/20 hover:shadow-rose-500/20" },
+              { label: "Published", href: "#paper-r2", classes: "border-emerald-300/25 bg-emerald-400/10 text-emerald-200 hover:border-emerald-300/60 hover:bg-emerald-400/20 hover:shadow-emerald-500/20" },
+              { label: "Submitted", href: "#paper-r6", classes: "border-rose-300/25 bg-rose-400/10 text-rose-200 hover:border-rose-300/60 hover:bg-rose-400/20 hover:shadow-rose-500/20" },
             ].map((item) => (
               <motion.a
                 key={item.label}
@@ -484,7 +518,7 @@ export default function HomePage() {
             {researchItems.map((item, index) => (
               <motion.article id={`paper-${item.id}`} key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} whileHover={{ y: -6 }} className="wc-card scroll-mt-28 overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-xl shadow-slate-950/20 transition-shadow hover:border-cyan-300/30 hover:shadow-cyan-950/30">
                 <div className="relative h-52 overflow-hidden">
-                  <img src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+                  <img loading="lazy" decoding="async" src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/15 to-transparent" />
                   <span className="absolute bottom-4 left-5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200 backdrop-blur-sm">{item.category}</span>
                 </div>
@@ -524,7 +558,7 @@ export default function HomePage() {
             <motion.div id={internationalActivities.findIndex((activity) => activity.category === item.category) === idx ? `international-${item.category.toLowerCase()}` : undefined} key={`${item.title}-${idx}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.04 }} whileHover={{ y: -5 }} className="scroll-mt-28 glass group relative overflow-hidden rounded-2xl border-white/10 bg-slate-950/75 shadow-lg shadow-slate-950/10 transition duration-300 hover:border-cyan-300/25 hover:shadow-cyan-950/20">
               {item.image && (
                 <div className="relative h-40 overflow-hidden">
-                  <img src={item.image} alt={item.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/10 to-transparent" />
                 </div>
               )}
@@ -539,6 +573,11 @@ export default function HomePage() {
                 <div className="relative text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">{item.role}</div>
                 <h3 className="relative mt-3 text-lg font-bold leading-snug text-white">{item.title}</h3>
                 <p className="relative mt-3 flex items-center gap-2 text-sm text-slate-300"><MapPin size={14} className="text-cyan-300" />{item.location}</p>
+                {item.link && (
+                  <a href={item.link} target="_blank" rel="noreferrer" className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sky-300 transition hover:text-sky-200">
+                    {item.linkLabel} <ExternalLink size={13} />
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}
@@ -563,15 +602,46 @@ export default function HomePage() {
             </motion.article>
           ))}
         </div>
+
+        <h3 className="mb-6 mt-14 text-xl font-bold text-white">Workshops, Outreach & Service</h3>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {outreach.map((item, index) => (
+            <motion.a
+              key={item.title}
+              href={item.link}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.04 }}
+              whileHover={{ y: -4 }}
+              className="glass group relative flex gap-4 overflow-hidden rounded-2xl p-5 transition duration-300 hover:border-cyan-300/25"
+            >
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-cyan-400 to-blue-500 text-white">
+                <item.icon size={20} strokeWidth={1.8} />
+              </div>
+              <div className="relative min-w-0">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300/80">{item.role}</div>
+                <h4 className="mt-1.5 font-bold leading-snug text-white">{item.title}</h4>
+                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                  <span className="inline-flex items-center gap-1"><CalendarDays size={12} />{item.date}</span>
+                  <span className="inline-flex items-center gap-1"><MapPin size={12} />{item.place}</span>
+                </p>
+              </div>
+              <ExternalLink size={14} className="relative ml-auto shrink-0 text-slate-500 transition group-hover:text-sky-300" />
+            </motion.a>
+          ))}
+        </div>
       </section>
 
       <section id="courses" className="section-shell py-20 md:py-28">
         <SectionHeading title="Courses & Certifications" icon={<Code2 size={18} />} />
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2">
           {courses.map((course,index) => (
             <motion.article key={course.name} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay:index*0.05 }} whileHover={{ y: -6 }} className="wc-card group overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-xl shadow-slate-950/20 transition duration-300 hover:border-cyan-300/25 hover:shadow-cyan-950/25">
               <div className="relative h-44 overflow-hidden">
-                <img src={course.image} alt={course.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img loading="lazy" decoding="async" src={course.image} alt={course.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/10 to-transparent" />
                 <span className="absolute bottom-4 left-5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200 backdrop-blur-sm">Certificate</span>
               </div>
@@ -609,7 +679,7 @@ export default function HomePage() {
           {mediaItems.map((media,index) => (
             <motion.div key={media.id} initial={{ opacity:0, y:18 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:index*0.05 }} whileHover={{ y:-6 }} className="wc-card overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white/70 p-4 dark:border-slate-700/80 dark:bg-slate-900/60">
               <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
-                <iframe className="aspect-video w-full" src={media.videoUrl} title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                <iframe loading="lazy" className="aspect-video w-full" src={media.videoUrl} title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
               </div>
             </motion.div>
           ))}
@@ -778,6 +848,39 @@ export default function HomePage() {
       </footer>
       </main>
     </>
+  );
+}
+
+const focusWords = ["AI Research", "Machine Learning", "Deep Learning", "Computer Vision", "Mathematics", "Engineering"];
+
+function RotatingFocus() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % focusWords.length), 2600);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="animate-text-reveal animate-text-delay-2 mt-6 flex items-center gap-3 text-lg">
+      <span className="h-px w-8 bg-cyan-400/60" />
+      <span className="text-slate-400">Focused on</span>
+      <span className="relative inline-flex h-8 items-center overflow-hidden">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={focusWords[index]}
+            initial={{ y: "100%", opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: "-100%", opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="font-semibold text-white"
+          >
+            {focusWords[index]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </div>
   );
 }
 

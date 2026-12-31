@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+
 const siteUrl = "https://apurbo-kumar.vercel.app";
-const siteTitle = "Apurbo Kumar | AI Researcher, Mathematics Trainer & Engineering Student";
+const siteTitle = "Apurbo Kumar | Researcher, Mathematics Trainer & Engineering Student";
 const siteDescription =
   "Personal portfolio of Apurbo Kumar featuring research in artificial intelligence, machine learning, computer vision and engineering, along with international academic involvement and leadership activities.";
 
@@ -12,7 +16,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: [
     "Apurbo Kumar",
-    "AI Researcher",
+    "Researcher",
     "Machine Learning",
     "Computer Vision",
     "Mathematics",
@@ -37,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
