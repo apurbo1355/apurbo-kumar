@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, BrainCircuit, Cpu, Eye, FlaskConical, Network, Sigma, type LucideIcon } from "lucide-react";
 import { useState } from "react";
+import { stats } from "./data/portfolio";
 
 type Area = {
   id: string;
@@ -22,9 +23,9 @@ const AREAS: Area[] = [
     label: "Research",
     icon: FlaskConical,
     summary: "Applied AI research across engineering, healthcare and reliable machine learning.",
-    points: ["2 published papers", "ICCE 2026 (BUET) & IEEE", "4 papers under review"],
-    href: "#research",
-    hrefLabel: "View research",
+    points: [`${stats.published} published papers`, "ICCE 2026 (BUET) & IEEE", `${stats.underReview} papers under review`],
+    href: "#publications",
+    hrefLabel: "View publications",
   },
   {
     id: "math",
@@ -84,13 +85,25 @@ export default function FocusMap() {
 
   return (
     <div className="section-shell relative z-10 pb-10">
-      <div className="glass relative overflow-hidden rounded-3xl p-5 sm:p-6">
+      <div className="card rounded-3xl p-5 sm:p-6">
         <div className="relative mb-5 flex items-center justify-between gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Focus areas</p>
-          <p className="hidden text-xs text-slate-500 sm:block">Select an area to explore</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-fg-subtle">Focus areas</p>
+          <p className="hidden text-xs text-fg-subtle sm:block">Select an area to explore</p>
         </div>
 
-        <div role="tablist" aria-label="Focus areas" className="relative grid grid-cols-3 gap-2 sm:grid-cols-6">
+        <div
+          role="tablist"
+          aria-label="Focus areas"
+          onKeyDown={(e) => {
+            const i = AREAS.findIndex((a) => a.id === activeId);
+            const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? AREAS.length - 1 : null;
+            if (next === null) return;
+            e.preventDefault();
+            const area = AREAS[(next + AREAS.length) % AREAS.length];
+            setActiveId(area.id);
+            document.getElementById(`focus-tab-${area.id}`)?.focus();
+          }}
+          className="relative grid grid-cols-3 gap-2 sm:grid-cols-6">
           <div className="pointer-events-none absolute left-[8%] right-[8%] top-5 hidden h-px bg-gradient-to-r from-cyan-400/0 via-cyan-400/40 to-indigo-400/0 sm:block" />
           {AREAS.map((area) => {
             const Icon = area.icon;
@@ -99,22 +112,24 @@ export default function FocusMap() {
               <button
                 key={area.id}
                 type="button"
+                id={`focus-tab-${area.id}`}
                 role="tab"
+                tabIndex={on ? 0 : -1}
                 aria-selected={on}
                 aria-controls="focus-panel"
                 onClick={() => setActiveId(area.id)}
-                className="group relative flex flex-col items-center gap-2 rounded-2xl px-2 py-1 text-center outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+                className="group relative flex flex-col items-center gap-2 rounded-2xl px-2 py-1 text-center "
               >
                 <span
                   className={`relative flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 ${
                     on
-                      ? "border-cyan-300/70 bg-cyan-400/15 text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.25)]"
-                      : "border-white/10 bg-slate-900 text-slate-400 group-hover:border-white/25 group-hover:text-slate-200"
+                      ? "border-accent bg-accent/15 text-accent"
+                      : "border-line bg-canvas text-fg-subtle group-hover:border-line-strong group-hover:text-fg"
                   }`}
                 >
                   <Icon size={17} strokeWidth={1.8} />
                 </span>
-                <span className={`text-xs font-semibold transition-colors ${on ? "text-white" : "text-slate-400 group-hover:text-slate-200"}`}>
+                <span className={`text-xs font-semibold transition-colors ${on ? "text-fg" : "text-fg-subtle group-hover:text-fg"}`}>
                   <span className="sm:hidden">{area.short}</span>
                   <span className="hidden sm:inline">{area.label}</span>
                 </span>
@@ -123,7 +138,7 @@ export default function FocusMap() {
           })}
         </div>
 
-        <div id="focus-panel" role="tabpanel" className="relative mt-5 min-h-[7.5rem] border-t border-white/10 pt-5">
+        <div id="focus-panel" role="tabpanel" aria-labelledby={`focus-tab-${active.id}`} className="relative mt-5 min-h-[7.5rem] border-t border-line pt-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={active.id}
@@ -134,11 +149,11 @@ export default function FocusMap() {
               className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end"
             >
               <div>
-                <h3 className="text-lg font-semibold text-white">{active.label}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-slate-300">{active.summary}</p>
+                <h3 className="text-lg font-semibold text-fg">{active.label}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-fg-muted">{active.summary}</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {active.points.map((p) => (
-                    <li key={p} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-300">
+                    <li key={p} className="rounded-full border border-line bg-tint px-3 py-1 text-xs text-fg-muted">
                       {p}
                     </li>
                   ))}
@@ -146,7 +161,7 @@ export default function FocusMap() {
               </div>
               <a
                 href={active.href}
-                className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200 md:self-end"
+                className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-accent transition-colors hover:text-accent-strong md:self-end"
               >
                 {active.hrefLabel} <ArrowRight size={14} />
               </a>

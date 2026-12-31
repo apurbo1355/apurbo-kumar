@@ -113,10 +113,10 @@ export function highlight(line: string, key: number): ReactNode {
     <div key={key}>
       {parts.map((p, i) => {
         if (!p) return null;
-        if (p.startsWith('"') || p.startsWith('f"')) return <span key={i} className="text-emerald-300">{p}</span>;
-        if (/^\d/.test(p)) return <span key={i} className="text-amber-200">{p}</span>;
-        if (KEYWORDS.has(p)) return <span key={i} className="text-violet-300">{p}</span>;
-        if (/^(nn|torch|np|xgb|math)$/.test(p)) return <span key={i} className="text-cyan-300">{p}</span>;
+        if (p.startsWith('"') || p.startsWith('f"')) return <span key={i} className="text-emerald-700 dark:text-emerald-300">{p}</span>;
+        if (/^\d/.test(p)) return <span key={i} className="text-amber-700 dark:text-amber-200">{p}</span>;
+        if (KEYWORDS.has(p)) return <span key={i} className="text-violet-700 dark:text-violet-300">{p}</span>;
+        if (/^(nn|torch|np|xgb|math)$/.test(p)) return <span key={i} className="text-cyan-700 dark:text-cyan-300">{p}</span>;
         return <span key={i}>{p}</span>;
       })}
       {comment >= 0 && <span className="text-slate-500">{line.slice(comment)}</span>}
@@ -140,7 +140,7 @@ export default function HeroBackdrop() {
           const lines = col.source.split("\n").map((l, i) => highlight(l, i));
           return (
             <div key={ci} className={`absolute inset-y-0 overflow-hidden ${col.className}`}>
-              <div className="code-stream font-mono text-[12px] leading-6 whitespace-pre text-slate-300" style={{ animationDuration: col.duration }}>
+              <div className="code-stream font-mono text-[12px] leading-6 whitespace-pre text-slate-700 dark:text-slate-300" style={{ animationDuration: col.duration }}>
                 <div className="pb-6">{lines}</div>
                 <div className="pb-6">{lines}</div>
               </div>

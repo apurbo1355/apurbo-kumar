@@ -112,20 +112,20 @@ export default function PipelineBackdrop() {
         return (
           <div key={stage.step} className="absolute inset-x-0 hidden lg:block" style={{ top: stage.top }}>
             <div className="absolute left-6 top-1 -translate-x-1/2">
-              <span className="block h-3 w-3 rounded-full border border-cyan-300/60 bg-[#07111f] shadow-[0_0_12px_rgba(34,211,238,0.45)]" />
+              <span className="block h-3 w-3 rounded-full border border-cyan-300/60 bg-canvas shadow-[0_0_12px_rgba(34,211,238,0.45)]" />
             </div>
 
             <div className={`absolute w-[30rem] ${stage.side === "left" ? "left-12" : "right-8"}`}>
-              <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/45">
+              <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-700/60 dark:text-cyan-300/45">
                 {stage.step} · {stage.name}
               </p>
-              <div className="font-mono text-[12px] leading-6 whitespace-pre text-slate-300 opacity-[0.15]">
+              <div className="font-mono text-[12px] leading-6 whitespace-pre text-slate-700 dark:text-slate-300 pipeline-code">
                 {stage.code.split("\n").map((line, i) => highlight(line, i))}
               </div>
             </div>
 
             {stage.extra && (
-              <div className={`absolute top-[26rem] w-[30rem] font-mono text-[12px] leading-6 whitespace-pre text-slate-300 opacity-[0.12] ${other}`}>
+              <div className={`absolute top-[26rem] w-[30rem] font-mono text-[12px] leading-6 whitespace-pre text-slate-700 dark:text-slate-300 pipeline-code ${other}`}>
                 {stage.extra.split("\n").map((line, i) => highlight(line, i))}
               </div>
             )}
@@ -133,7 +133,7 @@ export default function PipelineBackdrop() {
         );
       })}
 
-      <p className="absolute bottom-[2.5%] left-12 hidden font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-300/40 lg:block">
+      <p className="absolute bottom-[2.5%] left-12 hidden font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-700/50 dark:text-emerald-300/40 lg:block">
         ✓ pipeline complete
       </p>
     </div>
