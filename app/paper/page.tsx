@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import PrintButton from "./PrintButton";
-import { articles, committeeRoles, courses, education, initiatives, inWords, internationalActivities, outreach, pressFeatures, profile, publications, researchDomains, skillGroups, stats, videos } from "../data/portfolio";
+import { articles, committeeRoles, courses, education, initiatives, inWords, internationalActivities, outreach, pressFeatures, profile, publications, researchDomains, skillGroups, sortedLog, stats, videos } from "../data/portfolio";
 
 const serif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 
@@ -241,6 +241,21 @@ export default function PaperPage() {
             Talks, interviews and project demonstrations are available as recordings [V1]–[V{stats.videos}], including the
             AgniShikha demonstration for NASA Space Apps 2026 [V1]. Popular-science writing appears in {articleRefs}.
           </p>
+
+          {sortedLog.length > 0 && (
+            <>
+              <H2 n="8">Recent Activity</H2>
+              <ul className="ml-5 list-disc">
+                {sortedLog.slice(0, 10).map((e) => (
+                  <li key={`${e.date}-${e.title}`}>
+                    <span className="whitespace-nowrap font-mono text-[12.5px]">{e.date}</span> —{" "}
+                    {e.link ? <a href={e.link} target="_blank" rel="noreferrer" className={a}>{e.title}</a> : e.title}
+                    {e.note && `. ${e.note}`}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2 className="mb-2 mt-7 text-[17px] font-bold [font-variant:small-caps]">Acknowledgements</h2>
           <p>

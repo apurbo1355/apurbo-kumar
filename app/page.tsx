@@ -4,6 +4,7 @@ import SiteHeader from "./components/SiteHeader";
 import { About, Education } from "./components/sections/About";
 import { Committee, International, Leadership } from "./components/sections/Achievements";
 import { Contact, Footer } from "./components/sections/Contact";
+import { DailyLog } from "./components/sections/DailyLog";
 import Hero from "./components/sections/Hero";
 import { Courses, Skills } from "./components/sections/Learning";
 import { Articles, MediaVideos, Press } from "./components/sections/Media";
@@ -37,6 +38,7 @@ export default function HomePage() {
           <MediaVideos />
           <Press />
           <Articles />
+          <DailyLog />
           <Contact />
         </main>
         <Footer />

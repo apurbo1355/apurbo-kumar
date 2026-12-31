@@ -3,6 +3,7 @@
 import { ChevronDown, FileText, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { sortedLog } from "../data/portfolio";
 
 type NavLink = { label: string; id: string };
 type NavGroup = { label: string; id: string; children?: NavLink[] };
@@ -21,7 +22,17 @@ export const NAV: NavGroup[] = [
     ],
   },
   { label: "Learning", id: "courses", children: [{ label: "Courses & certifications", id: "courses" }, { label: "Technical skills", id: "skills" }] },
-  { label: "Media", id: "media", children: [{ label: "Talks & videos", id: "media" }, { label: "Newspaper features", id: "press" }, { label: "Articles", id: "articles" }] },
+  {
+    label: "Media",
+    id: "media",
+    children: [
+      { label: "Talks & videos", id: "media" },
+      { label: "Newspaper features", id: "press" },
+      { label: "Articles", id: "articles" },
+      // Shown once the Daily Log has entries (always shown during local development).
+      ...(sortedLog.length > 0 || process.env.NODE_ENV === "development" ? [{ label: "Daily log", id: "daily-log" }] : []),
+    ],
+  },
   { label: "Contact", id: "contact" },
 ];
 

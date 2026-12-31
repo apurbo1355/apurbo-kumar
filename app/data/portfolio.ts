@@ -278,6 +278,45 @@ export const articles = [
   { id: "a2", outlet: "Bigganchinta", title: "গণিতের পরীক্ষক যখন কম্পিউটার", date: "Aug 2026", link: "https://www.bigganchinta.com/math/8qg6zy1mho" },
 ];
 
+/**
+ * Daily Log — add one object per activity. Newest entries can go anywhere; the site sorts by date.
+ *
+ *   {
+ *     date: "2027-01-01",                 // YYYY-MM-DD (required)
+ *     title: "What you did",              // required
+ *     note: "One or two sentences.",      // optional
+ *     tags: ["Research", "Training"],     // optional, used for the filter chips
+ *     link: "https://…",                  // optional
+ *     linkLabel: "Post",                  // optional, defaults to "Details"
+ *     image: "/log/2027-01-01.jpg",       // optional, put the file in public/log/
+ *   },
+ *
+ * The section and its menu item stay hidden on the live site until the first entry is added.
+ */
+export type LogEntry = {
+  date: string;
+  title: string;
+  note?: string;
+  tags?: string[];
+  link?: string;
+  linkLabel?: string;
+  image?: string;
+};
+
+export const dailyLog: LogEntry[] = [
+  {
+    date: "2026-12-18",
+    title: "Bangladesh Mathematical Olympiad 2027 — Selection Round completed",
+    note: "Supervised the entire selection round with the team and seniors, ensuring its smooth completion. Next: Regional Olympiads → National Olympiad → Training Camps → IMO 2027.",
+    tags: ["Olympiad"],
+    link: "https://www.facebook.com/apurbo.kumar.10844/posts/pfbid0PDV5RZnKsRgbioqrqQjjc9N2xh86FgqFNYX27MuT8TMb3j2gbfK1ej8qoP4t1oSRl",
+    linkLabel: "Facebook post",
+  },
+];
+
+/** Daily Log entries, newest first. */
+export const sortedLog = [...dailyLog].sort((a, b) => b.date.localeCompare(a.date));
+
 /** Every number shown on the site is computed here from the lists above. */
 export const stats = {
   published: publications.filter((p) => p.status === "Published").length,
@@ -291,6 +330,7 @@ export const stats = {
   articles: articles.length,
   videos: videos.length,
   outreach: outreach.length,
+  logEntries: dailyLog.length,
 };
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
