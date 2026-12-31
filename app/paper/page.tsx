@@ -137,7 +137,7 @@ export default function PaperPage() {
           </p>
           <figure className="my-5 break-inside-avoid">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={profile.image} alt={`Portrait of ${profile.name}`} className="mx-auto aspect-square w-48 object-cover grayscale-[30%]" />
+            <img src={profile.image} alt={`Portrait of ${profile.name}`} className="mx-auto aspect-square w-48 object-cover object-[50%_30%] grayscale-[30%]" />
             <figcaption className="mt-2 text-center text-[12.5px]">
               <span className="font-bold">Figure 1:</span> The author.
             </figcaption>

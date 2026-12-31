@@ -80,7 +80,7 @@ export default function Hero() {
           </div>
           <div className="absolute inset-2.5 overflow-hidden rounded-full ring-1 ring-line">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={profile.image} alt={`Portrait of ${profile.name}`} fetchPriority="high" className="h-full w-full object-cover" />
+            <img src={profile.image} alt={`Portrait of ${profile.name}`} fetchPriority="high" className="h-full w-full object-cover object-[50%_30%]" />
           </div>
           <div aria-hidden="true" className="orbit-ring pointer-events-none absolute inset-0">
             {orbitSymbols.map((Icon, index) => (

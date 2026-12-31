@@ -47,7 +47,7 @@ export const profile = {
   ],
   location: "Bangladesh",
   base: "BUET, Dhaka",
-  image: "/apurbo-kumar.jpg",
+  image: "/apurbo3.jpg",
   researchProfiles: [
     { label: "Google Scholar", display: "Citations profile", badge: "GS", color: "#4285F4", href: "https://scholar.google.com/citations?hl=en&user=guL2ByoAAAAJ" },
     { label: "ORCID", display: "0009-0008-9880-4360", badge: "iD", color: "#A6CE39", href: "https://orcid.org/0009-0008-9880-4360" },
