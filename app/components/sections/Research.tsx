@@ -60,24 +60,6 @@ export function ResearchInterests() {
           </table>
         </div>
       </Reveal>
-
-      <ul aria-label="Research profiles" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {profile.researchProfiles.map((item) => (
-          <li key={item.label}>
-            <a href={item.href} target="_blank" rel="noreferrer" className="card group flex items-center gap-3 rounded-2xl px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-line-strong">
-              <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: item.color }}>
-                {item.badge}
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold text-fg">{item.label}</span>
-                <span className="block truncate text-xs text-fg-subtle transition group-hover:text-accent">{item.display}</span>
-              </span>
-              <ExternalLink size={14} aria-hidden="true" className="ml-auto shrink-0 text-fg-subtle transition group-hover:text-accent" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
