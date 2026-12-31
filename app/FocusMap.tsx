@@ -83,7 +83,7 @@ export default function FocusMap() {
   const active = AREAS.find((a) => a.id === activeId) ?? AREAS[0];
 
   return (
-    <div className="section-shell relative z-10 pb-16">
+    <div className="section-shell relative z-10 pb-10">
       <div className="glass relative overflow-hidden rounded-3xl p-5 sm:p-6">
         <div className="relative mb-5 flex items-center justify-between gap-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Focus areas</p>

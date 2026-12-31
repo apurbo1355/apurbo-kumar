@@ -8,7 +8,6 @@ import {
   HeartHandshake,
   Mic,
   Rocket,
-  BarChart3,
   Binary,
   BrainCircuit,
   Building2,
@@ -18,6 +17,7 @@ import {
   Cpu,
   Eye,
   ExternalLink,
+  FileText,
   FlaskConical,
   GraduationCap,
   Leaf,
@@ -36,7 +36,6 @@ import {
   Trophy,
   Users,
   UsersRound,
-  Waves,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -45,6 +44,7 @@ import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import FocusMap from "./FocusMap";
 import HeroBackdrop from "./HeroBackdrop";
+import PipelineBackdrop from "./PipelineBackdrop";
 
 function BrandIcon({ path, size = 18, color }: { path: string; size?: number; strokeWidth?: number; color: string }) {
   return (
@@ -70,6 +70,14 @@ const LinkedinIcon = (props: { size?: number; strokeWidth?: number }) => (
   />
 );
 
+const GithubIcon = (props: { size?: number; strokeWidth?: number }) => (
+  <BrandIcon
+    {...props}
+    color="#E6EDF3"
+    path="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+  />
+);
+
 const GmailIcon = (props: { size?: number; strokeWidth?: number }) => (
   <BrandIcon
     {...props}
@@ -88,12 +96,14 @@ const profile = {
     { label: "Personal", address: "apurbokumar1355@gmail.com" },
     { label: "BUET", address: "2004017@ce.buet.ac.bd" },
     { label: "IIT Guwahati", address: "k.apurbo@op.iitg.ac.in" },
+    { label: "UoPeople", address: "ApurboKumar@my.uopeople.edu" },
     { label: "Math Olympiad", address: "k.apurbo@matholympiad.org.bd" },
   ],
   location: "Bangladesh",
   image: "/apurbo-kumar.jpg",
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/in/apurbo-kumar17", icon: LinkedinIcon },
+    { label: "GitHub", href: "https://github.com/apurbo1355", icon: GithubIcon },
     { label: "Facebook", href: "https://facebook.com/apurbo.kumar.10844", icon: FacebookIcon },
     { label: "Gmail", href: "mailto:apurbokumar1355@gmail.com", icon: GmailIcon },
   ],
@@ -127,7 +137,7 @@ const researchItems = [
   {
     id: "r2",
     title:
-      "PHYSICS-CONSTRAINED MONOTONIC GRADIENT BOOSTING WITH EARTHQUAKE-HELD-OUT VALIDATION AND CONFORMAL UNCERTAINTY FOR SPT-BASED LIQUEFACTION ASSESSMENT",
+      "Physics-Constrained Monotonic Gradient Boosting with Earthquake-Held-Out Validation and Conformal Uncertainty for SPT-Based Liquefaction Assessment",
     status: "Published",
     category: "Published",
     authors: "Apurbo Kumar — Author",
@@ -165,7 +175,7 @@ const researchItems = [
     venue: "Under review",
     keywords: ["Computer Vision", "Reproducibility", "Shortcut Learning"],
     thumbnail:
-      "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "r3",
@@ -173,7 +183,7 @@ const researchItems = [
       "Mitigating Colour Calibration Patch Shortcuts in Dermoscopic Melanoma Classification with Balanced Empirical Risk Minimization",
     status: "Submitted",
     category: "Submitted",
-    authors: "Apurbo Kumar, Co-author",
+    authors: "Apurbo Kumar — Co-author",
     abstract:
       "Addressing shortcut learning in dermoscopic imaging through balanced empirical risk minimization and calibration-aware evaluation.",
     venue: "Under review",
@@ -187,42 +197,66 @@ const researchItems = [
       "SoftCausalMask: An Interpretable Differentiable Soft-Masking Framework for Spurious Correlation Mitigation",
     status: "Submitted",
     category: "Submitted",
-    authors: "Apurbo Kumar, Author",
+    authors: "Apurbo Kumar — Author",
     abstract:
       "A differentiable soft-masking method to mitigate spurious correlations while preserving model interpretability and robustness.",
     venue: "Under review",
     keywords: ["Interpretability", "Causal Learning", "AI"],
     thumbnail:
-      "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "r5",
     title: "Quality-Gated Illumination Enhancement for Robust Diabetic Retinopathy Grading in Low-Resource Settings",
     status: "Submitted",
     category: "Submitted",
-    authors: "Apurbo Kumar, Co-author",
+    authors: "Apurbo Kumar — Co-author",
     abstract:
       "A quality-aware illumination enhancement approach designed to improve the robustness of diabetic retinopathy grading in low-resource clinical imaging settings.",
     venue: "Under review",
     keywords: ["Medical AI", "Computer Vision", "Diabetic Retinopathy"],
     thumbnail:
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 
-const researchInterests = [
-  { name: "Artificial Intelligence", icon: BrainCircuit, color: "from-cyan-400 to-blue-500" },
-  { name: "Machine Learning", icon: Network, color: "from-blue-400 to-indigo-500" },
-  { name: "Deep Learning", icon: Cpu, color: "from-indigo-400 to-violet-500" },
-  { name: "Computer Vision", icon: Eye, color: "from-cyan-400 to-blue-500" },
-  { name: "Reinforcement Learning", icon: Sparkles, color: "from-blue-400 to-indigo-500" },
-  { name: "Generative AI", icon: Code2, color: "from-indigo-400 to-violet-500" },
-  { name: "Cybersecurity", icon: ShieldCheck, color: "from-cyan-400 to-blue-500" },
-  { name: "Data Analysis", icon: BarChart3, color: "from-blue-400 to-indigo-500" },
-  { name: "Sustainable Engineering", icon: Leaf, color: "from-indigo-400 to-violet-500" },
-  { name: "Environmental Engineering", icon: Waves, color: "from-cyan-400 to-blue-500" },
-  { name: "AI for Engineering", icon: Building2, color: "from-blue-400 to-indigo-500" },
+const researchDomains = [
+  {
+    domain: "Artificial Intelligence & Learning",
+    icon: BrainCircuit,
+    areas: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Reinforcement Learning", "Generative AI"],
+    work: [
+      { label: "SoftCausalMask", href: "#paper-r4" },
+      { label: "Monotonic gradient boosting", href: "#paper-r2" },
+    ],
+  },
+  {
+    domain: "Computer Vision",
+    icon: Eye,
+    areas: ["Computer Vision", "Medical Imaging", "Shortcut Learning"],
+    work: [
+      { label: "Melanoma classification", href: "#paper-r3" },
+      { label: "Retinopathy grading", href: "#paper-r5" },
+      { label: "AITEX audit", href: "#paper-r6" },
+    ],
+  },
+  {
+    domain: "Data & Security",
+    icon: ShieldCheck,
+    areas: ["Data Analysis", "Cybersecurity", "IoT Systems"],
+    work: [
+      { label: "IoT health monitoring", href: "#paper-r1" },
+      { label: "Cyber Diplomacy (UNODA)", href: "#courses" },
+    ],
+  },
+  {
+    domain: "Engineering",
+    icon: Building2,
+    areas: ["AI for Engineering", "Sustainable Engineering", "Environmental Engineering"],
+    work: [{ label: "Liquefaction assessment", href: "#paper-r2" }],
+  },
 ];
+
 
 const internationalActivities = [
   { title: "International Mathematical Olympiad (IMO) 2026", role: "Deputy Leader", location: "Shanghai, China", category: "Olympiad", link: "https://www.imo-official.org/results/team/year/2026/country/BGD/", linkLabel: "Official IMO results", icon: Trophy, color: "from-indigo-400 to-violet-500", image: "/international/imo01.jpg" },
@@ -233,7 +267,6 @@ const internationalActivities = [
   { title: "European Mathematical Cup (EMC) 2026", role: "Local Organiser & Problem Coordinator", location: "Dhaka, Bangladesh", category: "Olympiad", icon: Sigma, color: "from-indigo-400 to-violet-500", link: "https://emc.mnm.hr/local-organisers/this-year/", linkLabel: "EMC local organisers" },
   { title: "Recognition associated with Harvard University", role: "AI-Integrated Leader", location: "USA", category: "Research", icon: FlaskConical, color: "from-indigo-400 to-violet-500" },
   { title: "Aspire Leaders Program", role: "Aspire Leader", location: "Remote", category: "Leadership", icon: UsersRound, color: "from-cyan-400 to-blue-500" },
-  { title: "South Asian Division Champion 2026", role: "Champion", location: "South Asia", category: "Awards", icon: Medal, color: "from-blue-400 to-indigo-500" },
   { title: "International Academic Research Competition", role: "13th Place", location: "International", category: "Research", icon: FlaskConical, color: "from-indigo-400 to-violet-500" },
   { title: "Physics Brawl", role: "97th Position among 500+ teams", location: "International", category: "Awards", icon: Trophy, color: "from-cyan-400 to-blue-500" },
   { title: "International Data Science Olympiad", role: "Silver Medal", location: "Hong Kong", category: "Awards", icon: Medal, color: "from-blue-400 to-indigo-500" },
@@ -271,9 +304,9 @@ const outreach = [
 ];
 
 const committeeRoles = [
-  { title: "Academic Coordinator (24th BdMO 2026 & 25th BdMO 2027) & Academic Sub-Committee Member", org: "Bangladesh Mathematical Olympiad" },
-  { title: "President and Senior Rover Mate", org: "BUET Rover Scout Group" },
-  { title: "President", org: "BUET Brain Teaser Club (Math Club)" },
+  { title: "Academic Coordinator (24th BdMO 2026 & 25th BdMO 2027) & Academic Sub-Committee Member", org: "Bangladesh Mathematical Olympiad", link: "https://matholympiad.org.bd/posts/ghg/%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AD-%E0%A6%8F%E0%A6%B0-%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A6%BF%E0%A6%95-%E0%A6%95%E0%A7%8B%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A6%B0%E0%A6%A6%E0%A7%87%E0%A6%B0-%E0%A6%A8%E0%A6%BE%E0%A6%AE-%E0%A6%98%E0%A7%8B%E0%A6%B7%E0%A6%A3%E0%A6%BE", linkLabel: "2027 coordinator announcement" },
+  { title: "President and Senior Rover Mate", org: "BUET Rover Scout Group", link: "https://www.facebook.com/buetroverscoutgroup/posts/pfbid0vhG19mSYMQeL6CU4HTZGmka3JLpHBBpWV43JwD9Wo89CqHpqFYE8MznGYJq4Eebyl", linkLabel: "Announcement post" },
+  { title: "President", org: "BUET Brain Teaser Club (Math Club)", link: "https://www.facebook.com/photo.php?fbid=1272717844854347&set=a.549483223844483&type=3", linkLabel: "Announcement post" },
   { title: "Publication Secretary", org: "SBSC, BUET" },
 ];
 
@@ -289,6 +322,7 @@ const skillGroups = [
 ];
 
 const mediaItems = [
+  { id: "nasa1", videoUrl: "https://www.youtube.com/embed/a_tghmMB_GI", title: "NASA Space Apps Challenge 2026 — AgniShikha demo (30 s)" },
   { id: "m0", videoUrl: "https://www.youtube.com/embed/YXNLOH5ZLs0" },
   { id: "m1", videoUrl: "https://www.youtube.com/embed/APad0lSW3qQ" },
   { id: "m2", videoUrl: "https://www.youtube.com/embed/6AMIO_lpSz8" },
@@ -351,7 +385,8 @@ export default function HomePage() {
 
   return (
     <>
-      <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)] transition-colors duration-300">
+      <main className="relative isolate min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <PipelineBackdrop />
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07111f]/90 text-white backdrop-blur-md">
         <div className="section-shell flex items-center justify-between py-3 md:py-4">
           <Link href="#home" className="text-lg font-bold tracking-tight text-white">Apurbo<span className="text-cyan-300"> Kumar</span></Link>
@@ -363,6 +398,9 @@ export default function HomePage() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
+            <Link href="/paper" className="hidden items-center gap-1.5 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-300/60 hover:bg-cyan-400/20 sm:inline-flex lg:hidden 2xl:inline-flex">
+              <FileText size={14} /> Paper edition
+            </Link>
             <button type="button" aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((open) => !open)} className="rounded-xl border border-white/15 bg-white/5 p-2 text-slate-200 transition-colors duration-200 hover:bg-white/10 lg:hidden">
               {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -375,6 +413,9 @@ export default function HomePage() {
                 {item}
               </a>
             ))}
+            <Link href="/paper" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold text-cyan-300 transition-colors duration-200 hover:bg-white/5">
+              <FileText size={16} /> Paper edition
+            </Link>
           </div>
         </nav>
       </header>
@@ -420,27 +461,27 @@ export default function HomePage() {
       <FocusMap />
       </section>
 
-      <section id="about" className="section-shell py-20 md:py-28">
+      <section id="about" className="section-shell py-14 md:py-20">
         <SectionHeading title="Professional Summary" icon={<Sparkles size={18} />} />
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} className="glass relative overflow-hidden rounded-[2rem] p-8 md:p-12">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <p className="text-base leading-8 text-slate-700 dark:text-slate-300">
+              <p className="text-base leading-7 text-slate-700 dark:text-slate-300">
                 Apurbo Kumar is an undergraduate student of Civil Engineering at Bangladesh University of Engineering and Technology (BUET), concurrently pursuing another undergraduate degree in Data Science and Artificial Intelligence at the Indian Institute of Technology Guwahati.
               </p>
-              <p className="mt-6 text-base leading-8 text-slate-700 dark:text-slate-300">
+              <p className="mt-6 text-base leading-7 text-slate-700 dark:text-slate-300">
                 He has participated in national and international academic, research and leadership activities and has experience in mathematics training, artificial intelligence research, organisational leadership and youth initiatives.
               </p>
-              <p className="mt-6 text-base leading-8 text-slate-700 dark:text-slate-300">
-                He founded or helped develop initiatives including ML & AI Research Lab, Bangladesh; Math Wallah; and International Opportunity Desk. His research interests span artificial intelligence, machine learning, deep learning, computer vision, reinforcement learning, cybersecurity and interdisciplinary engineering applications.
+              <p className="mt-6 text-base leading-7 text-slate-700 dark:text-slate-300">
+                He founded or helped develop initiatives including ML & AI Research Lab, Bangladesh and International Opportunity Desk. His research interests span artificial intelligence, machine learning, deep learning, computer vision, reinforcement learning, cybersecurity and interdisciplinary engineering applications.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {[
                 { label: "Research interests", value: "AI • ML • CV • RL", accent: "from-cyan-400 to-blue-500" },
-                { label: "Leadership", value: "Founder-led initiatives", accent: "from-violet-400 to-fuchsia-500" },
-                { label: "International", value: "Global academic exposure", accent: "from-amber-400 to-orange-500" },
-                { label: "Focus", value: "Engineering + AI", accent: "from-emerald-400 to-teal-500" },
+                { label: "Leadership", value: "Founder-led initiatives", accent: "from-blue-400 to-indigo-500" },
+                { label: "International", value: "Global academic exposure", accent: "from-indigo-400 to-violet-500" },
+                { label: "Focus", value: "Engineering + AI", accent: "from-cyan-400 to-indigo-500" },
               ].map((item) => (
                 <div key={item.label} className="wc-card group relative overflow-hidden rounded-2xl border border-white/20 bg-slate-950/75 p-5 shadow-lg shadow-slate-950/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div className={`absolute inset-y-0 left-0 w-1 bg-linear-to-b ${item.accent}`} />
@@ -453,13 +494,13 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      <section id="education" className="section-shell py-20 md:py-28">
+      <section id="education" className="section-shell py-14 md:py-20">
         <SectionHeading title="Education" icon={<GraduationCap size={18} />} />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {education.map((item, index) => (
-            <motion.article key={item.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} whileHover={{ y: -6 }} className="glass group relative overflow-hidden rounded-[2rem] border-white/10 bg-slate-950/70 p-8 shadow-xl shadow-slate-950/10">
+            <motion.article key={item.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} whileHover={{ y: -6 }} className="glass group relative flex flex-col overflow-hidden rounded-[2rem] border-white/10 bg-slate-950/70 p-7 shadow-xl shadow-slate-950/10">
               <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-500 group-hover:bg-violet-400/20" />
-              <div className="flex items-center gap-4">
+              <div className="mb-6 flex items-center gap-4">
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-2 ring-1 ring-white/10">
                   <Image src={item.logo} alt={`${item.mark} logo`} width={48} height={48} className="h-full w-full object-contain" />
                 </div>
@@ -468,7 +509,7 @@ export default function HomePage() {
                   <h3 className="mt-2 text-xl font-bold leading-tight text-white">{item.university}</h3>
                 </div>
               </div>
-              <div className="relative mt-6 rounded-2xl border border-white/10 bg-white/[0.08] p-5 backdrop-blur-sm">
+              <div className="relative mt-auto rounded-2xl border border-white/10 bg-white/[0.06] p-5 pt-5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-300">Degree</p>
                 <p className="mt-2 text-lg font-semibold leading-snug text-white">{item.degree}</p>
               </div>
@@ -477,28 +518,60 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="research" className="section-shell py-20 md:py-28">
+      <section id="research" className="section-shell py-14 md:py-20">
         <SectionHeading title="Research Interests" icon={<BrainCircuit size={18} />} />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {researchInterests.map((interest, idx) => {
-            const Icon = interest.icon;
-            return (
-            <motion.div key={interest.name} initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: idx * 0.04 }} whileHover={{ y: -5 }} className="glass group relative overflow-hidden rounded-2xl border-white/10 bg-slate-950/65 p-5 text-center shadow-lg shadow-slate-950/10 transition duration-300">
-              <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br ${interest.color} text-white shadow-lg shadow-slate-950/20 transition duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-                <Icon size={24} strokeWidth={1.8} />
-              </div>
-              <div className="font-semibold text-white">{interest.name}</div>
-            </motion.div>
-            );
-          })}
-        </div>
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} className="glass relative overflow-hidden rounded-3xl">
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                  <th className="px-6 py-4">Domain</th>
+                  <th className="px-6 py-4">Research areas</th>
+                  <th className="px-6 py-4">Related work</th>
+                </tr>
+              </thead>
+              <tbody>
+                {researchDomains.map((row) => (
+                  <tr key={row.domain} className="border-b border-white/5 align-top transition-colors last:border-0 hover:bg-white/[0.03]">
+                    <td className="px-6 py-5">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-cyan-400 to-blue-500 text-white">
+                          <row.icon size={17} strokeWidth={1.8} />
+                        </span>
+                        <span className="font-semibold text-white">{row.domain}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {row.areas.map((area) => (
+                          <span key={area} className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-slate-200">{area}</span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="px-6 py-5">
+                      <ul className="space-y-1.5">
+                        {row.work.map((w) => (
+                          <li key={w.label}>
+                            <a href={w.href} className="inline-flex items-center gap-1 text-sky-300 transition-colors hover:text-sky-200">
+                              {w.label} <ChevronRight size={13} />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
 
         <div className="mt-16">
           <SectionHeading title="Research" icon={<Search size={18} />} />
           <div className="mb-8 flex flex-wrap gap-3">
             {[
               { label: "Published", href: "#paper-r2", classes: "border-emerald-300/25 bg-emerald-400/10 text-emerald-200 hover:border-emerald-300/60 hover:bg-emerald-400/20 hover:shadow-emerald-500/20" },
-              { label: "Submitted", href: "#paper-r6", classes: "border-rose-300/25 bg-rose-400/10 text-rose-200 hover:border-rose-300/60 hover:bg-rose-400/20 hover:shadow-rose-500/20" },
+              { label: "Submitted", href: "#paper-r6", classes: "border-amber-300/25 bg-amber-400/10 text-amber-200 hover:border-amber-300/60 hover:bg-amber-400/20 hover:shadow-amber-500/20" },
             ].map((item) => (
               <motion.a
                 key={item.label}
@@ -516,26 +589,25 @@ export default function HomePage() {
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
             {researchItems.map((item, index) => (
-              <motion.article id={`paper-${item.id}`} key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} whileHover={{ y: -6 }} className="wc-card scroll-mt-28 overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-xl shadow-slate-950/20 transition-shadow hover:border-cyan-300/30 hover:shadow-cyan-950/30">
+              <motion.article id={`paper-${item.id}`} key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} whileHover={{ y: -6 }} className="wc-card flex scroll-mt-28 flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-xl shadow-slate-950/20 transition-shadow hover:border-cyan-300/30 hover:shadow-cyan-950/30">
                 <div className="relative h-52 overflow-hidden">
                   <img loading="lazy" decoding="async" src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-700 hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/15 to-transparent" />
-                  <span className="absolute bottom-4 left-5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200 backdrop-blur-sm">{item.category}</span>
                 </div>
-                <div className="p-6 md:p-7">
+                <div className="flex flex-1 flex-col p-6 md:p-7">
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <span className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">{item.status}</span>
+                    <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${item.status === "Published" ? "border-emerald-300/25 bg-emerald-400/10 text-emerald-300" : "border-amber-300/25 bg-amber-400/10 text-amber-200"}`}>{item.status}</span>
                     <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Research paper</span>
                   </div>
                   <h3 className="text-xl font-bold leading-snug text-white">{item.title}</h3>
                   <p className="mt-3 text-sm font-medium text-cyan-200/80">{item.authors}</p>
-                  <p className="mt-4 text-sm leading-7 text-slate-300">{item.abstract}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <p className="mt-4 text-sm leading-6 text-slate-300">{item.abstract}</p>
+                  <div className="mb-6 mt-5 flex flex-wrap gap-2">
                     {item.keywords.map((keyword) => (
                       <span key={keyword} className="rounded-full border border-white/10 bg-white/[0.07] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-300">{keyword}</span>
                     ))}
                   </div>
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5 text-sm">
+                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-white/10 pt-5 text-sm">
                     <span className="text-slate-400">{item.venue}</span>
                     <a href={item.link ?? "#"} target={item.link ? "_blank" : undefined} rel={item.link ? "noreferrer" : undefined} aria-label={item.link ? `Read published paper: ${item.title}` : `Read more about ${item.title}`} className="inline-flex items-center gap-2 font-medium text-sky-600 underline decoration-sky-400/40 underline-offset-4 transition hover:text-sky-500 hover:decoration-sky-500 dark:text-sky-300 dark:hover:text-sky-200">Read more <ChevronRight size={16} /></a>
                   </div>
@@ -546,7 +618,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="international" className="section-shell py-20 md:py-28">
+      <section id="international" className="section-shell py-14 md:py-20">
         <SectionHeading title="International Involvement" icon={<Network size={18} />} />
         <div className="mb-8 flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-slate-950/55 p-2 shadow-lg shadow-slate-950/10 backdrop-blur-sm">
           {['All', 'Olympiad', 'Research', 'Leadership', 'Training', 'Awards'].map((item) => (
@@ -584,7 +656,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="leadership" className="section-shell py-20 md:py-28">
+      <section id="leadership" className="section-shell py-14 md:py-20">
         <SectionHeading title="Leadership & Initiatives" icon={<Users size={18} />} />
         <div className="grid gap-6 lg:grid-cols-2">
           {initiatives.map((item,index) => (
@@ -635,7 +707,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="courses" className="section-shell py-20 md:py-28">
+      <section id="courses" className="section-shell py-14 md:py-20">
         <SectionHeading title="Courses & Certifications" icon={<Code2 size={18} />} />
         <div className="grid gap-6 md:grid-cols-2">
           {courses.map((course,index) => (
@@ -655,7 +727,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="skills" className="section-shell py-20 md:py-28">
+      <section id="skills" className="section-shell py-14 md:py-20">
         <SectionHeading title="Technical Skills" icon={<Telescope size={18} />} />
         <div className="grid gap-6 lg:grid-cols-3">
           {skillGroups.map((group) => (
@@ -673,20 +745,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="media" className="section-shell py-20 md:py-28">
+      <section id="media" className="section-shell py-14 md:py-20">
         <SectionHeading title="Media, Talks & Interviews" icon={<Sparkles size={18} />} />
         <div className="grid gap-6 md:grid-cols-2">
           {mediaItems.map((media,index) => (
             <motion.div key={media.id} initial={{ opacity:0, y:18 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:index*0.05 }} whileHover={{ y:-6 }} className="wc-card overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white/70 p-4 dark:border-slate-700/80 dark:bg-slate-900/60">
               <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
-                <iframe loading="lazy" className="aspect-video w-full" src={media.videoUrl} title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                <iframe loading="lazy" className="aspect-video w-full" src={media.videoUrl} title={media.title ?? "YouTube video player"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
               </div>
+              {media.title && <p className="px-1 pt-3 text-sm font-medium text-slate-300">{media.title}</p>}
             </motion.div>
           ))}
         </div>
       </section>
 
-      <section id="press" className="section-shell py-20 md:py-28">
+      <section id="press" className="section-shell py-14 md:py-20">
         <SectionHeading title="Newspaper Features" icon={<Newspaper size={18} />} />
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {pressFeatures.map((item, index) => (
@@ -718,7 +791,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="articles" className="section-shell py-20 md:py-28">
+      <section id="articles" className="section-shell py-14 md:py-20">
         <SectionHeading title="Articles & Columns" icon={<PenLine size={18} />} />
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {articles.map((item, index) => (
@@ -750,35 +823,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="committee" className="section-shell py-20 md:py-28">
+      <section id="committee" className="section-shell py-14 md:py-20">
         <SectionHeading title="Committee & Organisational Roles" icon={<Building2 size={18} />} />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {committeeRoles.map((role, index) => (
             <motion.div key={`${role.title}-${role.org}`} initial={{ opacity: 0, y:18 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay: index*0.04 }} className="glass relative overflow-hidden rounded-2xl p-5">
               <div className="text-[10px] uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">{role.title}</div>
               <h3 className="mt-3 text-xl font-semibold text-slate-900 dark:text-white">{role.org}</h3>
+              {role.link && (
+                <a href={role.link} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sky-300 transition hover:text-sky-200">
+                  {role.linkLabel} <ExternalLink size={13} />
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
       </section>
 
-      <section id="contact" className="section-shell py-20 md:py-28">
+      <section id="contact" className="section-shell py-14 md:py-20">
         <SectionHeading title="Contact" icon={<Mail size={18} />} />
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="glass relative overflow-hidden rounded-[2rem] p-8">
             <h3 className="text-2xl font-semibold text-slate-900 dark:text-white">Let’s connect</h3>
             <div className="mt-6 space-y-4 text-slate-700 dark:text-slate-300">
               {profile.emails.map((item) => (
-                <p key={item.address} className="flex items-center gap-3">
-                  <Mail size={18} className="shrink-0 text-sky-600 dark:text-sky-300" />
-                  <a href={`mailto:${item.address}`} className="min-w-0 break-all hover:text-sky-600 dark:hover:text-sky-300">
-                    {item.address}
-                    <span className="ml-2 text-xs font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{item.label}</span>
+                <p key={item.address} className="flex items-start gap-3">
+                  <Mail size={18} className="mt-0.5 shrink-0 text-sky-300" />
+                  <a href={`mailto:${item.address}`} className="min-w-0 hover:text-sky-300">
+                    <span className="block break-all">{item.address}</span>
+                    <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{item.label}</span>
                   </a>
                 </p>
               ))}
-              <p className="flex items-center gap-3"><MapPin size={18} /> <span>{profile.location}</span></p>
-              <p className="flex items-center gap-3"><Building2 size={18} /> <span>Bangladesh</span></p>
+              <p className="flex items-center gap-3"><MapPin size={18} className="text-sky-300" /> <span>{profile.location}</span></p>
+              <p className="flex items-center gap-3"><Building2 size={18} className="text-sky-300" /> <span>BUET, Dhaka</span></p>
             </div>
           </div>
           <form onSubmit={handleContactSubmit} className="glass relative overflow-hidden rounded-[2rem] p-8">
@@ -842,7 +920,7 @@ export default function HomePage() {
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 text-xs text-slate-500 sm:flex-row">
             <span>© {new Date().getFullYear()} Apurbo Kumar. All rights reserved.</span>
-            <span className="flex items-center gap-2"><Sparkles size={14} className="text-cyan-400" /> Always exploring new ideas</span>
+            <Link href="/paper" className="flex items-center gap-2 text-slate-400 transition-colors hover:text-cyan-300"><FileText size={14} className="text-cyan-400" /> Read the paper edition</Link>
           </div>
         </div>
       </footer>
@@ -873,7 +951,7 @@ function RotatingFocus() {
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             className="font-semibold text-white"
           >
             {focusWords[index]}

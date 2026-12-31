@@ -105,7 +105,7 @@ const KEYWORDS = new Set([
 ]);
 
 /** Tiny highlighter: keywords, strings, numbers and comments. */
-function highlight(line: string, key: number): ReactNode {
+export function highlight(line: string, key: number): ReactNode {
   const comment = line.indexOf("#");
   const code = comment >= 0 ? line.slice(0, comment) : line;
   const parts = code.split(/("[^"]*"|f"[^"]*"|\b\d+(?:\.\d+)?(?:e-?\d+)?\b|\b[A-Za-z_]+\b)/g);

@@ -324,9 +324,14 @@ html.dark .text-slate-900 { color: #f8fbff; }
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
 }
 
+.hero-backdrop {
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
 /* Scrolling ML code: whole layer is faint, fades at the edges */
 .hero-code-fade {
-  opacity: 0.14;
+  opacity: 0.09;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
 }
@@ -339,4 +344,21 @@ html.dark .text-slate-900 { color: #f8fbff; }
 @keyframes code-scroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(0, -50%, 0); }
+}
+
+/* Page-wide faint dot grid behind the pipeline backdrop (static) */
+.pipeline-backdrop {
+  background-image: radial-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Paper edition: print / Save-as-PDF as a clean document */
+@media print {
+  @page { margin: 16mm; }
+  body, body::before { background: #fff !important; }
+  .paper-edition { background: #fff !important; padding: 0 !important; }
+  .paper-sheet { box-shadow: none !important; max-width: none !important; padding: 0 !important; }
+  [data-print-hide], nextjs-portal { display: none !important; }
+  .paper-edition a { color: inherit !important; text-decoration: none !important; }
+  .paper-edition figure, .paper-edition tr { break-inside: avoid; }
 }
